@@ -3,7 +3,7 @@ package me.junioraww.dominion;
 import me.junioraww.dominion.events.DispenserEvents;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
- 
+
 public final class Main extends JavaPlugin implements Listener {
     private static Main plugin;
     public static Main getPlugin() { return plugin; }

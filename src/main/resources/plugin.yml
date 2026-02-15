@@ -1,0 +1,7 @@
+name: Dominion
+version: '1.0'
+main: me.junioraww.dominion.Main
+api-version: '1.21'
+load: STARTUP
+commands:
+  idk: {}

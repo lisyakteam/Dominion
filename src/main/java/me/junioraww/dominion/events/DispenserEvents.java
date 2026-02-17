@@ -1,5 +1,6 @@
 package me.junioraww.dominion.events;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -7,6 +8,7 @@ import org.bukkit.block.Dispenser;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Directional;
+import org.bukkit.craftbukkit.block.CraftDispenser;
 import org.bukkit.craftbukkit.block.data.CraftBlockData;
 import org.bukkit.craftbukkit.inventory.CraftItemStack;
 import org.bukkit.enchantments.Enchantment;
@@ -110,6 +112,8 @@ public class DispenserEvents implements Listener {
     }.runTaskTimer(plugin, 0L, 1L);
   }
 
+  private Component specialKey = Component.keybind("h");
+
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void onDispense(BlockDispenseEvent event) {
     ItemStack item = event.getItem();
@@ -131,8 +135,10 @@ public class DispenserEvents implements Listener {
       return;
     }
 
-    boolean upgraded = dispenserBlock.getLocation().clone().add(0, -1, 0)
-            .getBlock().getType().equals(Material.NETHERITE_BLOCK);
+    Component name = ((Nameable) dispenserBlock.getState()).customName();
+    boolean upgraded;
+    if (name != null) upgraded = name.equals(PerformerCraft.getCustomName());
+    else upgraded = false;
 
     if (!upgraded) return;
 
